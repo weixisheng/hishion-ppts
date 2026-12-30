@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-share-only>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>做好了才算做了</title>
+<style>
+/* html-ppt :: shared webfonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@200;300;400;500;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+/* html-ppt :: base.css — reset + shared tokens + layout primitives */
+/* Default tokens. Themes in assets/themes/*.css override the :root block. */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f2f2f4;
+  --border: rgba(0,0,0,.08);
+  --border-strong: rgba(0,0,0,.16);
+  --text-1: #111216;
+  --text-2: #55596a;
+  --text-3: #8a8f9e;
+  --accent: #3b6cff;
+  --accent-2: #7a5cff;
+  --accent-3: #ff5c8a;
+  --good: #1aaf6c;
+  --warn: #f5a524;
+  --bad:  #e0445a;
+  --grad: linear-gradient(135deg,#3b6cff,#7a5cff 55%,#ff5c8a);
+  --grad-soft: linear-gradient(135deg,#eef2ff,#f5ecff 55%,#ffeef5);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 26px;
+  --shadow: 0 10px 30px rgba(18,24,40,.08), 0 2px 6px rgba(18,24,40,.04);
+  --shadow-lg: 0 24px 60px rgba(18,24,40,.14), 0 6px 16px rgba(18,24,40,.06);
+  --font-sans: 'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  --font-serif: 'Playfair Display','Noto Serif SC',Georgia,serif;
+  --font-mono: 'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,monospace;
+  --font-display: var(--font-sans);
+  --letter-tight: -.03em;
+  --letter-normal: -.01em;
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text-1);
+  font-family:var(--font-sans);font-weight:400;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  letter-spacing:var(--letter-normal)}
+img,svg,video{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code,kbd,pre,samp{font-family:var(--font-mono)}
+
+/* ================= SLIDE SYSTEM ================= */
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--bg)}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 96px;
+  box-sizing:border-box;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+  transform:translateX(30px);
+  overflow:hidden;
+}
+.slide.is-active{opacity:1;pointer-events:auto;transform:translateX(0);z-index:2}
+.slide.is-prev{transform:translateX(-30px)}
+
+/* single-page standalone (used when a layout file is opened directly) */
+body.single .slide{position:relative;width:100vw;height:100vh;opacity:1;transform:none;pointer-events:auto}
+
+/* ================= TYPOGRAPHY ================= */
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.kicker{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+h1.title,.h1{font-family:var(--font-display);font-size:72px;line-height:1.05;font-weight:800;letter-spacing:var(--letter-tight);margin:0 0 18px;color:var(--text-1)}
+h2.title,.h2{font-family:var(--font-display);font-size:54px;line-height:1.1;font-weight:700;letter-spacing:var(--letter-tight);margin:0 0 14px}
+h3,.h3{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:var(--letter-normal);margin:0 0 10px}
+h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
+.lede{font-size:22px;line-height:1.55;color:var(--text-2);font-weight:300;max-width:62ch}
+.dim{color:var(--text-2)}
+.dim2{color:var(--text-3)}
+.mono{font-family:var(--font-mono)}
+.serif{font-family:var(--font-serif)}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* ================= LAYOUT PRIMITIVES ================= */
+.stack>*+*{margin-top:14px}
+.row{display:flex;gap:24px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.fill{flex:1}
+.sp-t{padding-top:24px}.sp-b{padding-bottom:24px}
+.mt-s{margin-top:8px}.mt-m{margin-top:18px}.mt-l{margin-top:32px}
+.mb-s{margin-bottom:8px}.mb-m{margin-bottom:18px}.mb-l{margin-bottom:32px}
+
+/* ================= CARDS ================= */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card-soft{background:var(--surface-2);border:1px solid var(--border)}
+.card-outline{background:transparent;border:1.5px solid var(--border-strong);box-shadow:none}
+.card-accent{background:var(--surface);border-top:3px solid var(--accent)}
+.card-hover{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card-hover:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500;
+  background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.pill-accent{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+
+/* ================= BARS / DIVIDERS ================= */
+.divider{height:1px;background:var(--border);width:100%}
+.divider-accent{height:3px;width:72px;background:var(--accent);border-radius:2px}
+
+/* ================= CHROME (header/footer/progress) ================= */
+.deck-header{position:absolute;top:24px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-3);letter-spacing:.12em;text-transform:uppercase;z-index:10;pointer-events:none}
+.deck-footer{position:absolute;bottom:24px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-3);z-index:10;pointer-events:none}
+.slide-number::before{content:attr(data-current)}
+.slide-number::after{content:" / " attr(data-total)}
+.progress-bar{position:fixed;left:0;right:0;bottom:0;height:3px;background:transparent;z-index:20}
+.progress-bar > span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s var(--ease)}
+.deck-nav{
+  position:fixed;
+  bottom:52px;
+  right:max(40px,env(safe-area-inset-right,0px));
+  z-index:25;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  pointer-events:none;
+}
+.deck-nav .deck-nav-btn{
+  pointer-events:auto;
+  width:46px;height:46px;
+  padding:0;
+  border-radius:999px;
+  border:1px solid var(--border-strong);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  color:var(--text-1);
+  font-size:24px;
+  line-height:1;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:background .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease);
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.deck-nav .deck-nav-btn:hover:not(:disabled){
+  background:color-mix(in srgb,var(--accent) 14%,var(--surface));
+  border-color:color-mix(in srgb,var(--accent) 35%,var(--border-strong));
+}
+.deck-nav .deck-nav-btn:active:not(:disabled){transform:scale(.96)}
+.deck-nav .deck-nav-btn:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.deck-nav .deck-nav-btn:disabled{
+  opacity:.32;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+
+/* ================= PRESENTER / OVERVIEW ================= */
+.notes{display:none!important}
+.notes-overlay{position:fixed;inset:auto 0 0 0;max-height:42vh;background:rgba(20,22,30,.95);color:#e8ebf4;
+  padding:20px 32px;font-size:16px;line-height:1.6;border-top:1px solid rgba(255,255,255,.1);transform:translateY(100%);
+  transition:transform .3s var(--ease);z-index:40;overflow:auto;font-family:var(--font-sans)}
+.notes-overlay.open{transform:translateY(0)}
+.overview{position:fixed;inset:0;background:rgba(10,12,18,.92);backdrop-filter:blur(12px);z-index:50;
+  display:none;padding:40px;overflow:auto}
+.overview.open{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-content:start}
+.overview .thumb{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  aspect-ratio:16/9;overflow:hidden;cursor:pointer;position:relative;color:var(--text-1);padding:16px;
+  font-size:11px;transition:transform .2s var(--ease)}
+.overview .thumb:hover{transform:scale(1.04)}
+.overview .thumb .n{position:absolute;top:8px;left:10px;font-weight:700;font-size:14px;color:var(--text-3)}
+.overview .thumb .t{position:absolute;bottom:10px;left:14px;right:14px;font-weight:600;color:var(--text-1)}
+
+/* ================= PRESENTER VIEW ================= */
+/* Presenter view opens in a separate popup window (S key).
+ * All presenter styles are self-contained in the popup HTML generated by runtime.js.
+ * The audience window (this file) is NOT affected — it stays as normal deck view.
+ * Only the .notes class below is needed to hide speaker notes from audience. */
+
+/* ================= UTILITY ================= */
+.hidden{display:none!important}
+.nowrap{white-space:nowrap}
+.tr{text-align:right}.tc{text-align:center}.tl{text-align:left}
+.uppercase{text-transform:uppercase;letter-spacing:.12em}
+
+/* ================= PRINT ================= */
+@media print{
+  .slide{position:relative;opacity:1!important;transform:none!important;page-break-after:always;height:100vh}
+  .deck-header,.deck-footer,.progress-bar,.deck-nav,.notes-overlay,.overview{display:none!important}
+}
+
+/* theme: aurora — 极光渐变 */
+:root{
+  --bg:#06091c;--bg-soft:#0a1130;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.08);
+  --border:rgba(180,220,255,.14);--border-strong:rgba(180,220,255,.28);
+  --text-1:#e8f0ff;--text-2:#b4c4e4;--text-3:#6a7a9e;
+  --accent:#5ef2c6;--accent-2:#7aa2ff;--accent-3:#c984ff;
+  --good:#5ef2c6;--warn:#ffd27a;--bad:#ff8ab0;
+  --grad:linear-gradient(135deg,#5ef2c6,#7aa2ff 50%,#c984ff);
+  --grad-soft:linear-gradient(135deg,rgba(94,242,198,.2),rgba(201,132,255,.2));
+  --radius:20px;--radius-sm:14px;--radius-lg:28px;
+  --shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.55);
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+}
+body{background:
+  radial-gradient(60% 50% at 20% 10%,rgba(94,242,198,.35),transparent 70%),
+  radial-gradient(55% 50% at 80% 20%,rgba(122,162,255,.32),transparent 70%),
+  radial-gradient(70% 60% at 50% 100%,rgba(201,132,255,.3),transparent 70%),
+  #06091c}
+.card{backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+
+/* html-ppt :: animations.css
+ * Apply by adding class="anim-<name>" or data-anim="<name>".
+ * Durations are deliberately snappy; tweak --anim-dur per element.
+ */
+:root{--anim-dur:.7s;--anim-ease:cubic-bezier(.4,0,.2,1)}
+
+/* ---------- FADE DIRECTIONALS ---------- */
+@keyframes kf-fade-up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes kf-fade-down{from{opacity:0;transform:translateY(-32px)}to{opacity:1;transform:none}}
+@keyframes kf-fade-left{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes kf-fade-right{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.anim-fade-up{animation:kf-fade-up var(--anim-dur) var(--anim-ease) both}
+.anim-fade-down{animation:kf-fade-down var(--anim-dur) var(--anim-ease) both}
+.anim-fade-left{animation:kf-fade-left var(--anim-dur) var(--anim-ease) both}
+.anim-fade-right{animation:kf-fade-right var(--anim-dur) var(--anim-ease) both}
+
+/* ---------- RISE / DROP / ZOOM / BLUR / GLITCH ---------- */
+@keyframes kf-rise{from{opacity:0;transform:translateY(60px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes kf-drop{from{opacity:0;transform:translateY(-60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kf-zoom{0%{opacity:0;transform:scale(.6)}60%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes kf-blur{from{opacity:0;filter:blur(18px)}to{opacity:1;filter:none}}
+@keyframes kf-glitch{0%{opacity:0;transform:translateX(0);clip-path:inset(0 0 0 0)}
+  20%{opacity:1;transform:translateX(-6px);clip-path:inset(20% 0 30% 0)}
+  40%{transform:translateX(4px);clip-path:inset(50% 0 10% 0)}
+  60%{transform:translateX(-3px);clip-path:inset(10% 0 60% 0)}
+  80%{transform:translateX(2px);clip-path:inset(0 0 0 0)}
+  100%{opacity:1;transform:none}}
+.anim-rise-in{animation:kf-rise .9s var(--anim-ease) both}
+.anim-drop-in{animation:kf-drop .8s var(--anim-ease) both}
+.anim-zoom-pop{animation:kf-zoom .7s cubic-bezier(.22,1.3,.36,1) both}
+.anim-blur-in{animation:kf-blur .8s var(--anim-ease) both}
+.anim-glitch-in{animation:kf-glitch .8s steps(5,end) both}
+
+/* ---------- TYPEWRITER ---------- */
+.anim-typewriter{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid currentColor;
+  width:0;animation:kf-type 2.4s steps(40,end) forwards, kf-caret 1s step-end infinite}
+@keyframes kf-type{to{width:100%}}
+@keyframes kf-caret{50%{border-color:transparent}}
+
+/* ---------- GLOW / SHIMMER / GRADIENT-FLOW ---------- */
+@keyframes kf-neon{0%,100%{text-shadow:0 0 8px var(--accent),0 0 20px var(--accent)}
+  50%{text-shadow:0 0 16px var(--accent),0 0 40px var(--accent),0 0 80px var(--accent)}}
+.anim-neon-glow{animation:kf-neon 2s ease-in-out infinite}
+
+.anim-shimmer-sweep{position:relative;overflow:hidden}
+.anim-shimmer-sweep::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);
+  transform:translateX(-100%);animation:kf-shimmer 2.4s var(--anim-ease) infinite}
+@keyframes kf-shimmer{to{transform:translateX(100%)}}
+
+.anim-gradient-flow{background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)),var(--accent-3,var(--accent)),var(--accent));
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:kf-gradflow 4s linear infinite}
+@keyframes kf-gradflow{to{background-position:300% 0}}
+
+/* ---------- STAGGER LIST ---------- */
+.anim-stagger-list > *{opacity:0;animation:kf-rise .65s var(--anim-ease) both}
+.anim-stagger-list > *:nth-child(1){animation-delay:.05s}
+.anim-stagger-list > *:nth-child(2){animation-delay:.15s}
+.anim-stagger-list > *:nth-child(3){animation-delay:.25s}
+.anim-stagger-list > *:nth-child(4){animation-delay:.35s}
+.anim-stagger-list > *:nth-child(5){animation-delay:.45s}
+.anim-stagger-list > *:nth-child(6){animation-delay:.55s}
+.anim-stagger-list > *:nth-child(7){animation-delay:.65s}
+.anim-stagger-list > *:nth-child(8){animation-delay:.75s}
+.anim-stagger-list > *:nth-child(n+9){animation-delay:.85s}
+
+/* ---------- COUNTER-UP (JS-driven, marker class only) ---------- */
+.counter{font-variant-numeric:tabular-nums}
+
+/* ---------- SVG PATH DRAW ---------- */
+.anim-path-draw path,.anim-path-draw line,.anim-path-draw polyline,.anim-path-draw circle,.anim-path-draw rect{
+  stroke-dasharray:1000;stroke-dashoffset:1000;animation:kf-draw 2s var(--anim-ease) forwards}
+@keyframes kf-draw{to{stroke-dashoffset:0}}
+
+/* ---------- PARALLAX TILT (hover) ---------- */
+.anim-parallax-tilt{transform-style:preserve-3d;transition:transform .4s var(--anim-ease)}
+.anim-parallax-tilt:hover{transform:perspective(900px) rotateX(6deg) rotateY(-8deg) translateZ(10px)}
+
+/* ---------- CARD FLIP 3D ---------- */
+@keyframes kf-flip{from{transform:perspective(1200px) rotateY(-90deg);opacity:0}
+  to{transform:perspective(1200px) rotateY(0);opacity:1}}
+.anim-card-flip-3d{animation:kf-flip .9s var(--anim-ease) both;transform-style:preserve-3d;backface-visibility:hidden}
+
+/* ---------- CUBE ROTATE 3D ---------- */
+@keyframes kf-cube{from{transform:perspective(1200px) rotateX(20deg) rotateY(-90deg) translateZ(-200px);opacity:0}
+  to{transform:perspective(1200px) rotateX(0) rotateY(0) translateZ(0);opacity:1}}
+.anim-cube-rotate-3d{animation:kf-cube 1s var(--anim-ease) both}
+
+/* ---------- PAGE TURN 3D ---------- */
+@keyframes kf-pageturn{from{transform:perspective(1600px) rotateY(-85deg);transform-origin:left center;opacity:0}
+  to{transform:perspective(1600px) rotateY(0);opacity:1}}
+.anim-page-turn-3d{animation:kf-pageturn 1s var(--anim-ease) both;transform-origin:left center}
+
+/* ---------- PERSPECTIVE ZOOM ---------- */
+@keyframes kf-pzoom{from{opacity:0;transform:perspective(1400px) translateZ(-400px) rotateX(12deg)}
+  to{opacity:1;transform:none}}
+.anim-perspective-zoom{animation:kf-pzoom 1s var(--anim-ease) both}
+
+/* ---------- MARQUEE SCROLL ---------- */
+.anim-marquee-scroll{display:flex;gap:48px;white-space:nowrap;animation:kf-marquee 20s linear infinite}
+@keyframes kf-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- KEN BURNS ---------- */
+@keyframes kf-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.15) translate(-2%,-1%)}}
+.anim-kenburns{animation:kf-kenburns 14s ease-in-out infinite alternate}
+
+/* ---------- CONFETTI BURST (pseudo — pure CSS sparkles) ---------- */
+.anim-confetti-burst{position:relative}
+.anim-confetti-burst::before,.anim-confetti-burst::after{
+  content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);box-shadow:
+    20px -30px 0 var(--accent-2,var(--accent)),-25px -20px 0 var(--accent-3,var(--accent)),
+    30px 20px 0 var(--good,#1aaf6c),-30px 25px 0 var(--warn,#f5a524),
+    40px -10px 0 var(--bad,#e0445a),-45px 0 0 var(--accent),
+    10px 40px 0 var(--accent-2,var(--accent)),-15px -40px 0 var(--accent-3,var(--accent));
+  opacity:0;animation:kf-confetti 1.2s var(--anim-ease) forwards}
+.anim-confetti-burst::after{animation-delay:.15s;transform:rotate(45deg)}
+@keyframes kf-confetti{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
+
+/* ---------- SPOTLIGHT ---------- */
+@keyframes kf-spot{0%{clip-path:circle(0% at 50% 50%)}100%{clip-path:circle(140% at 50% 50%)}}
+.anim-spotlight{animation:kf-spot 1.1s var(--anim-ease) both}
+
+/* ---------- MORPH SHAPE (SVG) ---------- */
+.anim-morph-shape path{animation:kf-morph 6s ease-in-out infinite alternate}
+@keyframes kf-morph{0%{d:path("M60,120 Q120,20 180,120 T300,120")}
+  100%{d:path("M60,120 Q120,220 180,120 T300,120")}}
+
+/* ---------- RIPPLE REVEAL ---------- */
+@keyframes kf-ripple{0%{clip-path:circle(0% at 20% 80%);opacity:.4}
+  100%{clip-path:circle(160% at 20% 80%);opacity:1}}
+.anim-ripple-reveal{animation:kf-ripple 1.2s var(--anim-ease) both}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  [class*="anim-"]{animation:none!important;transition:none!important}
+}
+
+/* 文化主题演讲「做好了才算做了」deck */
+
+.tpl-presenter-mode-reveal .accent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 署名仅保留封面一处时，致谢页页脚仅右对齐页码 */
+.tpl-presenter-mode-reveal .deck-footer-num-only {
+  justify-content: flex-end;
+}
+
+/* 封面姓名 / 部门（仅此一处署名） */
+.tpl-presenter-mode-reveal .cover-byline {
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 600;
+  color: var(--text-2);
+  letter-spacing: 0.06em;
+}
+
+.tpl-presenter-mode-reveal .h1 {
+  font-size: 88px;
+}
+
+.tpl-presenter-mode-reveal .h2 {
+  font-size: 68px;
+  line-height: 1.08;
+}
+
+.tpl-presenter-mode-reveal .kicker {
+  font-size: 18px;
+}
+
+.tpl-presenter-mode-reveal .lede {
+  font-size: 30px;
+  line-height: 1.5;
+}
+.tpl-presenter-mode-reveal .cover-lede {
+  margin-top: 62px;
+  max-width: 30em;
+  line-height: 1.72;
+}
+
+.tpl-presenter-mode-reveal .cover-slide {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 78px 92px 122px;
+}
+.tpl-presenter-mode-reveal .cover-slide > :not(.speaker-cue):not(.deck-footer):not(.notes) {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+}
+.tpl-presenter-mode-reveal .cover-slide .kicker {
+  margin-bottom: 28px;
+}
+.tpl-presenter-mode-reveal .cover-slide .h1 {
+  margin-top: 0;
+  margin-bottom: 40px;
+  max-width: none;
+  white-space: nowrap;
+}
+.tpl-presenter-mode-reveal .cover-slide .cover-byline {
+  margin-top: 0;
+}
+
+.tpl-presenter-mode-reveal .agenda-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tpl-presenter-mode-reveal .agenda-row:last-child {
+  border-bottom: none;
+}
+.tpl-presenter-mode-reveal .agenda-row .num {
+  flex-shrink: 0;
+  width: 2em;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  padding-top: 2px;
+}
+.tpl-presenter-mode-reveal .agenda-row .t {
+  font-size: 19px;
+  color: var(--text-2);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.tpl-presenter-mode-reveal .compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 22px;
+}
+.tpl-presenter-mode-reveal .compare .col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 320px;
+  padding: 30px 32px;
+  background: var(--surface);
+}
+.tpl-presenter-mode-reveal .compare .col.bad {
+  border-top: 4px solid var(--bad);
+}
+.tpl-presenter-mode-reveal .compare .col.good {
+  border-top: 4px solid var(--good);
+}
+.tpl-presenter-mode-reveal .compare h5 {
+  margin: 0 0 16px;
+  font-size: 29px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: var(--font-mono, monospace);
+}
+.tpl-presenter-mode-reveal .compare .bad h5 {
+  color: var(--bad);
+}
+.tpl-presenter-mode-reveal .compare .good h5 {
+  color: var(--good);
+}
+.tpl-presenter-mode-reveal .compare ul {
+  margin: 0;
+  padding-left: 24px;
+}
+.tpl-presenter-mode-reveal .compare li {
+  font-size: 27px;
+  color: var(--text-2);
+  line-height: 1.58;
+  margin-bottom: 10px;
+}
+
+.tpl-presenter-mode-reveal .grid.g3narrow {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+@media (max-width: 1200px) {
+  .tpl-presenter-mode-reveal .grid.g3narrow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tpl-presenter-mode-reveal .quote-block {
+  border-left: 4px solid var(--accent);
+  padding: 22px 30px;
+  margin-top: 28px;
+  background: var(--surface-2);
+  border-radius: 0 12px 12px 0;
+}
+.tpl-presenter-mode-reveal .quote-block p {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.5;
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.tpl-presenter-mode-reveal .list-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 320px;
+  padding: 32px 34px;
+  background: var(--surface);
+  height: 100%;
+}
+.tpl-presenter-mode-reveal .list-card h4 {
+  margin: 0 0 18px;
+  font-size: 30px;
+  color: var(--text-1);
+}
+.tpl-presenter-mode-reveal .list-card ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.tpl-presenter-mode-reveal .list-card li {
+  font-size: 28px;
+  color: var(--text-2);
+  line-height: 1.58;
+  padding-left: 26px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.tpl-presenter-mode-reveal .list-card li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tpl-presenter-mode-reveal .speaker-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 88px;
+  right: 88px;
+  font-size: 20px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+  text-align: center;
+  opacity: 0.65;
+  pointer-events: none;
+  margin: 0;
+  line-height: 1.55;
+}
+.tpl-presenter-mode-reveal .speaker-cue::before {
+  content: "▸";
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 6px;
+}
+.tpl-presenter-mode-reveal .speaker-cue strong {
+  color: var(--accent);
+}
+
+.tpl-presenter-mode-reveal .slide {
+  justify-content: flex-start;
+  padding: 34px 64px 78px;
+}
+.tpl-presenter-mode-reveal .card {
+  min-height: 300px;
+  padding: 32px 32px;
+}
+.tpl-presenter-mode-reveal .card .dim {
+  font-size: 29px;
+  line-height: 1.58;
+}
+.tpl-presenter-mode-reveal .card h4 {
+  font-size: 31px;
+  line-height: 1.35;
+}
+.tpl-presenter-mode-reveal .slide:has(.deck-footer) .speaker-cue {
+  bottom: 62px;
+}
+
+.tpl-presenter-mode-reveal .badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.tpl-presenter-mode-reveal .badge-row .pill {
+  font-size: 13px;
+}
+
+/* ===== 动态配图 illustrations ===== */
+.tpl-presenter-mode-reveal .slide-illu {
+  position: absolute;
+  top: 44px;
+  right: 64px;
+  width: 196px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+.tpl-presenter-mode-reveal .slide-illu.is-hero {
+  width: 216px;
+  top: 40px;
+}
+@media (max-width: 1200px) {
+  .tpl-presenter-mode-reveal .slide-illu {
+    width: 144px;
+    top: 26px;
+    right: 32px;
+  }
+  .tpl-presenter-mode-reveal .slide-illu.is-hero {
+    width: 164px;
+  }
+}
+
+
+/* share-only: hide any residual notes / speaker cues */
+.speaker-cue, aside.notes, .notes-overlay { display: none !important; }
+html[data-share-only] .notes { display: none !important; }
+
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal">
+<div class="deck">
+
+<!-- 1 -->
+<section class="slide cover-slide" data-title="封面">
+<p class="kicker">culture · craftsmanship</p>
+  <h1 class="h1 anim-fade-up" data-anim="fade-up">做好了，<span class="gradient-text">才算做了！</span></h1>
+  <p class="cover-byline mono mt-m">魏喜胜 · 品牌域产品部</p>
+  <p class="lede cover-lede mt-m">用三个真实场景，讲清楚我对这句话的理解：<br>交付结果没有被验证，就不算真正完成。</p>
+  <div class="deck-footer deck-footer-num-only">
+    <span class="slide-number" data-current="1" data-total="9"></span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="主线">
+<img class="slide-illu" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%20width%3D%22240%22%20height%3D%22180%22%20role%3D%22img%22%20aria-label%3D%22career%20growth%20path%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22gr-blob%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e1e9ff%22%2F%3E%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22gr-bar%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b6cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a5cff%22%2F%3E%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22gr-sh%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%224%22%20stdDeviation%3D%224%22%20flood-color%3D%22%2326336a%22%20flood-opacity%3D%220.14%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22224%22%20height%3D%22164%22%20rx%3D%2222%22%20fill%3D%22url%28%23gr-blob%29%22%20stroke%3D%22%23dde6fa%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cline%20x1%3D%2240%22%20y1%3D%22150%22%20x2%3D%22200%22%20y2%3D%22150%22%20stroke%3D%22%23cdd9f7%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cg%20filter%3D%22url%28%23gr-sh%29%22%3E%20%3Crect%20x%3D%2250%22%20y%3D%22116%22%20width%3D%2240%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%239fb4ff%22%2F%3E%20%3Crect%20x%3D%22100%22%20y%3D%2290%22%20width%3D%2240%22%20height%3D%2260%22%20rx%3D%226%22%20fill%3D%22%236f86ff%22%2F%3E%20%3Crect%20x%3D%22150%22%20y%3D%2260%22%20width%3D%2240%22%20height%3D%2290%22%20rx%3D%226%22%20fill%3D%22url%28%23gr-bar%29%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M65%20129%20l-5%204%20l5%204%20M75%20129%20l5%204%20l-5%204%22%2F%3E%20%3Cpath%20d%3D%22M111%20108%20h18%20M111%20116%20h18%20M111%20124%20h18%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%22170%22%20cy%3D%2294%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22170%22%20cy%3D%2294%22%20r%3D%222.5%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Cg%3E%20%3Cline%20x1%3D%22170%22%20y1%3D%2260%22%20x2%3D%22170%22%20y2%3D%2238%22%20stroke%3D%22%232b3350%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M170%2040%20L192%2046%20L170%2052%20Z%22%20fill%3D%22%23f5a524%22%3E%20%3Canimate%20attributeName%3D%22d%22%20values%3D%22M170%2040%20L192%2046%20L170%2052%20Z%3BM170%2040%20L189%2050%20L170%2052%20Z%3BM170%2040%20L192%2046%20L170%2052%20Z%22%20dur%3D%222s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M70%20116%20L120%2090%20L170%2060%22%20fill%3D%22none%22%20stroke%3D%22%237a5cff%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%223%205%22%20opacity%3D%220.5%22%2F%3E%20%3Ccircle%20r%3D%225.5%22%20fill%3D%22%237a5cff%22%3E%20%3CanimateMotion%20path%3D%22M70%20116%20L120%2090%20L170%2060%22%20dur%3D%223s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B1%3B1%3B0%22%20keyTimes%3D%220%3B0.12%3B0.85%3B1%22%20dur%3D%223s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fcircle%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+  <p class="kicker">one line</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">一条主线：<br><span class="accent">从完成动作，到交付结果</span></h2>
+  <div class="grid g3narrow mt-l">
+    <div class="card card-accent">
+      <h4>前端阶段</h4>
+      <p class="dim">从页面可用，走向代码质量规范，让问题在审查阶段提前暴露。</p>
+    </div>
+    <div class="card card-accent">
+      <h4>全栈阶段</h4>
+      <p class="dim">从功能实现，走向接口、部署、联调和上线检查的交付闭环。</p>
+    </div>
+    <div class="card card-accent">
+      <h4>产线负责人阶段</h4>
+      <p class="dim">从系统上线，走向现场验证、异常处理和持续响应。</p>
+    </div>
+  </div>
+  <div class="quote-block mt-l">
+    <p>我的理解是：做好不是完成动作，而是让后续环节少承接问题。</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="前端案例">
+<img class="slide-illu" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%20width%3D%22240%22%20height%3D%22180%22%20role%3D%22img%22%20aria-label%3D%22code%20review%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22rv-blob%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e1e9ff%22%2F%3E%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22rv-sh%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%225%22%20stdDeviation%3D%225%22%20flood-color%3D%22%2326336a%22%20flood-opacity%3D%220.15%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22224%22%20height%3D%22164%22%20rx%3D%2222%22%20fill%3D%22url%28%23rv-blob%29%22%20stroke%3D%22%23dde6fa%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cg%20filter%3D%22url%28%23rv-sh%29%22%3E%20%3Crect%20x%3D%2234%22%20y%3D%2242%22%20width%3D%22150%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2255%22%20r%3D%223%22%20fill%3D%22%23ff6b6b%22%2F%3E%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2255%22%20r%3D%223%22%20fill%3D%22%23ffc145%22%2F%3E%20%3Ccircle%20cx%3D%2272%22%20cy%3D%2255%22%20r%3D%223%22%20fill%3D%22%232fd07a%22%2F%3E%20%3Crect%20x%3D%2286%22%20y%3D%2251%22%20width%3D%2286%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23e6ebf6%22%2F%3E%20%3Crect%20x%3D%2250%22%20y%3D%2274%22%20width%3D%2260%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Crect%20x%3D%2250%22%20y%3D%2288%22%20width%3D%2284%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23dde3ef%22%2F%3E%20%3Crect%20x%3D%2262%22%20y%3D%22102%22%20width%3D%2264%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23dde3ef%22%2F%3E%20%3Crect%20x%3D%2262%22%20y%3D%22116%22%20width%3D%2244%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23dde3ef%22%2F%3E%20%3Crect%20x%3D%2250%22%20y%3D%22130%22%20width%3D%2274%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Cg%20filter%3D%22url%28%23rv-sh%29%22%3E%20%3Crect%20x%3D%22176%22%20y%3D%2254%22%20width%3D%2248%22%20height%3D%2256%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%20%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0%20-4%3B0%200%22%20dur%3D%223s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Crect%20x%3D%22184%22%20y%3D%2264%22%20width%3D%2211%22%20height%3D%2211%22%20rx%3D%223%22%20fill%3D%22%23e7f7ef%22%20stroke%3D%22%231aaf6c%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M186%2070%20l3%203%20l5%20-6%22%20fill%3D%22none%22%20stroke%3D%22%231aaf6c%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Crect%20x%3D%22200%22%20y%3D%2267%22%20width%3D%2218%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3Crect%20x%3D%22184%22%20y%3D%2286%22%20width%3D%2211%22%20height%3D%2211%22%20rx%3D%223%22%20fill%3D%22%23e7f7ef%22%20stroke%3D%22%231aaf6c%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M186%2092%20l3%203%20l5%20-6%22%20fill%3D%22none%22%20stroke%3D%22%231aaf6c%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Crect%20x%3D%22200%22%20y%3D%2289%22%20width%3D%2218%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0%20-4%3B0%200%22%20dur%3D%223s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2219%22%20fill%3D%22%237a5cff%22%20fill-opacity%3D%220.12%22%20stroke%3D%22%233b6cff%22%20stroke-width%3D%223.5%22%2F%3E%20%3Cline%20x1%3D%2213%22%20y1%3D%2213%22%20x2%3D%2227%22%20y2%3D%2227%22%20stroke%3D%22%233b6cff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%20%3CanimateMotion%20dur%3D%225s%22%20repeatCount%3D%22indefinite%22%20path%3D%22M70%2080%20L150%2096%20L100%20116%20L80%20132%20L120%20130%20L70%2080%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+  <p class="kicker">case 01 · frontend</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">前端案例：<br><span class="accent">代码审查规范不能停在“发文档”</span></h2>
+  <div class="compare">
+    <div class="col bad">
+      <h5>▼ 只做到“完成动作”</h5>
+      <ul>
+        <li>规范写好了，但团队只停留在“知道有这份文档”。</li>
+        <li>审查时仍依赖个人经验，遗漏点不容易暴露。</li>
+        <li>类似问题换个需求还会再出现一次。</li>
+      </ul>
+    </div>
+    <div class="col good">
+      <h5>▲ 推动规范进入执行</h5>
+      <ul>
+        <li>宣贯：统一代码审查目标、流程、工具和检查清单。</li>
+        <li>结合真实需求演示清单填写，减少理解偏差。</li>
+        <li>试点期持续答疑和收集反馈，推动规范优化。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote-block mt-l">
+    <p>这一阶段的“做好”：把个人经验转化为团队可执行的质量规范。</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="全栈案例">
+<img class="slide-illu" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20200%22%20width%3D%22220%22%20height%3D%22200%22%20role%3D%22img%22%20aria-label%3D%22delivery%20loop%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22lp-blob%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e1e9ff%22%2F%3E%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22lp-arc%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b6cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a5cff%22%2F%3E%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22lp-sh%22%20x%3D%22-40%25%22%20y%3D%22-40%25%22%20width%3D%22180%25%22%20height%3D%22180%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%224%22%20stdDeviation%3D%224%22%20flood-color%3D%22%2326336a%22%20flood-opacity%3D%220.15%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22204%22%20height%3D%22184%22%20rx%3D%2224%22%20fill%3D%22url%28%23lp-blob%29%22%20stroke%3D%22%23dde6fa%22%20stroke-width%3D%221.5%22%2F%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22100%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22%23d7e0fb%22%20stroke-width%3D%2210%22%2F%3E%20%3Cg%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22100%22%20r%3D%2262%22%20fill%3D%22none%22%20stroke%3D%22url%28%23lp-arc%29%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22120%20270%22%2F%3E%20%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22rotate%22%20from%3D%220%20110%20100%22%20to%3D%22360%20110%20100%22%20dur%3D%224.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20filter%3D%22url%28%23lp-sh%29%22%3E%20%3Crect%20x%3D%2290%22%20y%3D%2226%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Crect%20x%3D%22150%22%20y%3D%2286%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Crect%20x%3D%2290%22%20y%3D%22146%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Crect%20x%3D%2230%22%20y%3D%2286%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Crect%20x%3D%2297%22%20y%3D%2233%22%20width%3D%2226%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%233b6cff%22%2F%3E%20%3Crect%20x%3D%2297%22%20y%3D%2241%22%20width%3D%2217%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%239fb4ff%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%237a5cff%22%3E%20%3Crect%20x%3D%22158%22%20y%3D%2292%22%20width%3D%2224%22%20height%3D%225%22%20rx%3D%222%22%2F%3E%20%3Crect%20x%3D%22158%22%20y%3D%22101%22%20width%3D%2224%22%20height%3D%225%22%20rx%3D%222%22%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22160%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%233b6cff%22%20stroke-width%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22160%22%20r%3D%222.5%22%20fill%3D%22%233b6cff%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%237a5cff%22%3E%20%3Ccircle%20cx%3D%2246%22%20cy%3D%22101%22%20r%3D%225%22%2F%3E%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2298%22%20r%3D%226.5%22%2F%3E%20%3Crect%20x%3D%2242%22%20y%3D%22101%22%20width%3D%2218%22%20height%3D%226%22%20rx%3D%223%22%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%2238%22%20r%3D%226%22%20fill%3D%22%233b6cff%22%2F%3E%20%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22rotate%22%20from%3D%220%20110%20100%22%20to%3D%22360%20110%20100%22%20dur%3D%225s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+  <p class="kicker">case 02 · full-stack</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">全栈案例：<br><span class="accent">N 元换购的交付闭环</span></h2>
+  <div class="compare">
+    <div class="col bad">
+      <h5>▼ 刚转全栈暴露的问题</h5>
+      <ul>
+        <li>后端接口可以实现，但初期对接口边界考虑不足。</li>
+        <li>前后端独立推进，容易低估联调和排错时间。</li>
+        <li>部署资料分散，遇到问题时查环境、查配置都耗时间。</li>
+      </ul>
+    </div>
+    <div class="col good">
+      <h5>▲ 补齐交付闭环</h5>
+      <ul>
+        <li>借助 AI 提升开发与排障效率，关键逻辑仍逐段校验。</li>
+        <li>提前梳理接口字段、异常返回和联调步骤。</li>
+        <li>后续再做全栈任务时，先预留调试缓冲和上线检查。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote-block mt-l">
+    <p>这一阶段的“做好”：不只完成开发，还要把联调、部署和上线检查纳入交付范围。</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="石湾案例">
+<img class="slide-illu" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%20width%3D%22240%22%20height%3D%22180%22%20role%3D%22img%22%20aria-label%3D%22production%20line%20scanning%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22ln-blob%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e1e9ff%22%2F%3E%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22ln-head%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b6cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a5cff%22%2F%3E%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22ln-beam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237a5cff%22%20stop-opacity%3D%220.4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a5cff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22ln-sh%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%224%22%20stdDeviation%3D%224%22%20flood-color%3D%22%2326336a%22%20flood-opacity%3D%220.14%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22224%22%20height%3D%22164%22%20rx%3D%2222%22%20fill%3D%22url%28%23ln-blob%29%22%20stroke%3D%22%23dde6fa%22%20stroke-width%3D%221.5%22%2F%3E%20%3Crect%20x%3D%2276%22%20y%3D%2230%22%20width%3D%2284%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%236f86ff%22%2F%3E%20%3Crect%20x%3D%2278%22%20y%3D%2242%22%20width%3D%228%22%20height%3D%2280%22%20rx%3D%223%22%20fill%3D%22%239fb4ff%22%2F%3E%20%3Crect%20x%3D%22150%22%20y%3D%2242%22%20width%3D%228%22%20height%3D%2280%22%20rx%3D%223%22%20fill%3D%22%239fb4ff%22%2F%3E%20%3Crect%20x%3D%22106%22%20y%3D%2242%22%20width%3D%2224%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22url%28%23ln-head%29%22%2F%3E%20%3Cpath%20d%3D%22M108%2058%20L128%2058%20L140%20120%20L96%20120%20Z%22%20fill%3D%22url%28%23ln-beam%29%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220.5%3B1%3B0.5%22%20dur%3D%221.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Crect%20x%3D%2220%22%20y%3D%22126%22%20width%3D%22200%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3Ccircle%20cx%3D%2238%22%20cy%3D%22150%22%20r%3D%226%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%22150%22%20r%3D%226%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Ccircle%20cx%3D%22122%22%20cy%3D%22150%22%20r%3D%226%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Ccircle%20cx%3D%22164%22%20cy%3D%22150%22%20r%3D%226%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Ccircle%20cx%3D%22202%22%20cy%3D%22150%22%20r%3D%226%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Cg%20filter%3D%22url%28%23ln-sh%29%22%3E%20%3Cg%3E%20%3Crect%20x%3D%220%22%20y%3D%2298%22%20width%3D%2236%22%20height%3D%2228%22%20rx%3D%224%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Crect%20x%3D%220%22%20y%3D%2298%22%20width%3D%2236%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%239fb4ff%22%2F%3E%20%3Crect%20x%3D%2214%22%20y%3D%2298%22%20width%3D%228%22%20height%3D%2228%22%20fill%3D%22%23dde7ff%22%2F%3E%20%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20from%3D%22-46%200%22%20to%3D%22262%200%22%20dur%3D%224.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3Cg%20filter%3D%22url%28%23ln-sh%29%22%3E%20%3Cg%3E%20%3Crect%20x%3D%220%22%20y%3D%2298%22%20width%3D%2236%22%20height%3D%2228%22%20rx%3D%224%22%20fill%3D%22%23dde7ff%22%2F%3E%20%3Crect%20x%3D%220%22%20y%3D%2298%22%20width%3D%2236%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Crect%20x%3D%2214%22%20y%3D%2298%22%20width%3D%228%22%20height%3D%2228%22%20fill%3D%22%23eef3ff%22%2F%3E%20%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20from%3D%22-46%200%22%20to%3D%22262%200%22%20dur%3D%224.6s%22%20begin%3D%22-2.3s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3Cg%20filter%3D%22url%28%23ln-sh%29%22%3E%20%3Crect%20x%3D%22184%22%20y%3D%2252%22%20width%3D%2248%22%20height%3D%2244%22%20rx%3D%229%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Crect%20x%3D%22192%22%20y%3D%2260%22%20width%3D%2220%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3Crect%20x%3D%22192%22%20y%3D%2284%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%233b6cff%22%2F%3E%20%3Crect%20x%3D%22202%22%20y%3D%2280%22%20width%3D%226%22%20height%3D%2210%22%20rx%3D%221.5%22%20fill%3D%22%235a6bff%22%2F%3E%20%3Crect%20x%3D%22212%22%20y%3D%2274%22%20width%3D%226%22%20height%3D%2216%22%20rx%3D%221.5%22%20fill%3D%22%237a5cff%22%2F%3E%20%3Ccircle%20cx%3D%22224%22%20cy%3D%2262%22%20r%3D%223%22%20fill%3D%22%232fd07a%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%221%3B0.2%3B1%22%20dur%3D%221.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fcircle%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+  <p class="kicker">case 03 · owner</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">产线负责人案例：<br><span class="accent">石湾五码合一现场体验</span></h2>
+  <div class="compare">
+    <div class="col bad">
+      <h5>▼ 现场能感知的问题</h5>
+      <ul>
+        <li>系统要把瓶、盒、箱、垛的编码关系采准，类似给每件产品建立“身份证关系”。</li>
+        <li>1 月出现约 2500 箱数据上传失败，问题到上传阶段才暴露。</li>
+        <li>箱子已经码垛后再发现异常，现场就要搬运、拆封、返工。</li>
+      </ul>
+    </div>
+    <div class="col good">
+      <h5>▲ 处理与规划</h5>
+      <ul>
+        <li>先把旧数据范围限定在 2026/1/7 - 1/8，避免无关数据干扰处理。</li>
+        <li>推动软件异常前置识别，从“上传后发现”前移到“采集/关联阶段识别”。</li>
+        <li>对重码、超码等问题补充剔除、报警和重传处理，减少后段集中返工。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="石湾关键动作">
+<img class="slide-illu" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20190%22%20width%3D%22220%22%20height%3D%22190%22%20role%3D%22img%22%20aria-label%3D%22production%20owner%20decision%20board%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22sh-blob%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e1e9ff%22%2F%3E%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22sh-board%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f4f7ff%22%2F%3E%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22sh-accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b6cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a5cff%22%2F%3E%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22sh-sh%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%225%22%20stdDeviation%3D%225%22%20flood-color%3D%22%2326336a%22%20flood-opacity%3D%220.14%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22204%22%20height%3D%22174%22%20rx%3D%2222%22%20fill%3D%22url%28%23sh-blob%29%22%20stroke%3D%22%23dde6fa%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cg%20filter%3D%22url%28%23sh-sh%29%22%3E%20%3Crect%20x%3D%2228%22%20y%3D%2230%22%20width%3D%22164%22%20height%3D%22118%22%20rx%3D%2214%22%20fill%3D%22url%28%23sh-board%29%22%2F%3E%20%3C%2Fg%3E%20%3Crect%20x%3D%2228%22%20y%3D%2230%22%20width%3D%22164%22%20height%3D%2224%22%20rx%3D%2214%22%20fill%3D%22%23dfe8ff%22%2F%3E%20%3Ccircle%20cx%3D%2243%22%20cy%3D%2242%22%20r%3D%223%22%20fill%3D%22%23e0445a%22%2F%3E%20%3Ccircle%20cx%3D%2254%22%20cy%3D%2242%22%20r%3D%223%22%20fill%3D%22%23f5a524%22%2F%3E%20%3Ccircle%20cx%3D%2265%22%20cy%3D%2242%22%20r%3D%223%22%20fill%3D%22%231aaf6c%22%2F%3E%20%3Crect%20x%3D%2280%22%20y%3D%2238%22%20width%3D%2282%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Cg%3E%20%3Crect%20x%3D%2240%22%20y%3D%2268%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%23fff5f5%22%20stroke%3D%22%23f2c8c8%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cpath%20d%3D%22M62%2078%20L76%20104%20H48%20Z%22%20fill%3D%22%23e0445a%22%20opacity%3D%220.9%22%2F%3E%20%3Crect%20x%3D%2256%22%20y%3D%2288%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Crect%20x%3D%2257%22%20y%3D%2296%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Crect%20x%3D%22136%22%20y%3D%2268%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%23eefaf4%22%20stroke%3D%22%23b7e8cf%22%20stroke-width%3D%221.5%22%2F%3E%20%3Crect%20x%3D%22149%22%20y%3D%2282%22%20width%3D%2218%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%231aaf6c%22%2F%3E%20%3Crect%20x%3D%22153%22%20y%3D%2276%22%20width%3D%2210%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%231aaf6c%22%20stroke-width%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22158%22%20cy%3D%2293%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Cpath%20d%3D%22M86%2090%20H132%22%20fill%3D%22none%22%20stroke%3D%22%23cdd9f7%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M118%2078%20L134%2090%20L118%20102%22%20fill%3D%22none%22%20stroke%3D%22url%28%23sh-accent%29%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Ccircle%20r%3D%225%22%20fill%3D%22%237a5cff%22%3E%20%3CanimateMotion%20path%3D%22M88%2090%20H130%22%20dur%3D%222.2s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B1%3B1%3B0%22%20keyTimes%3D%220%3B0.18%3B0.82%3B1%22%20dur%3D%222.2s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fcircle%3E%20%3C%2Fg%3E%20%3Cg%20filter%3D%22url%28%23sh-sh%29%22%3E%20%3Crect%20x%3D%2254%22%20y%3D%22126%22%20width%3D%22112%22%20height%3D%2234%22%20rx%3D%2212%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%2274%22%20cy%3D%22143%22%20r%3D%229%22%20fill%3D%22url%28%23sh-accent%29%22%2F%3E%20%3Cpath%20d%3D%22M70%20143%20l3%203%20l6%20-7%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Crect%20x%3D%2290%22%20y%3D%22136%22%20width%3D%2254%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3Crect%20x%3D%2290%22%20y%3D%22148%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23b9c9ff%22%2F%3E%20%3Cg%3E%20%3Cpath%20d%3D%22M172%20126%20L184%20132%20L172%20138%20Z%22%20fill%3D%22%23f5a524%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220.4%3B1%3B0.4%22%20dur%3D%222.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3Cpath%20d%3D%22M42%20126%20L34%20134%20L42%20142%22%20fill%3D%22none%22%20stroke%3D%22%237a5cff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%221%3B0.4%3B1%22%20dur%3D%222.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+  <p class="kicker">shiwan · key actions</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">石湾案例重点：<br><span class="accent">把风险留在上线前</span></h2>
+  <div class="grid g3narrow mt-l">
+    <div class="card card-accent">
+      <h4>① 厘清边界</h4>
+      <p class="dim">1 号机设备关系不透明，暂不全量替换；先确保 2 号机可稳定生产。</p>
+    </div>
+    <div class="card card-accent">
+      <h4>② 现场验证</h4>
+      <p class="dim">正式跟产当天，围绕数据替换不输密码、取消关联自动聚焦等问题现场验证并快速修正。</p>
+    </div>
+    <div class="card card-accent">
+      <h4>③ 适配资源</h4>
+      <p class="dim">用操作手册、问题清单、午休窗口更新和跟产响应，把交付延伸到现场可持续使用。</p>
+    </div>
+  </div>
+  <div class="quote-block mt-l">
+    <p>这一阶段的“做好”：不是功能越多越好，而是让现场少返工、少停顿、少误操作。</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="信任">
+<img class="slide-illu" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%20width%3D%22240%22%20height%3D%22180%22%20role%3D%22img%22%20aria-label%3D%22reference%20reuse%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22tr-blob%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e1e9ff%22%2F%3E%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22tr-sh%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%225%22%20stdDeviation%3D%225%22%20flood-color%3D%22%2326336a%22%20flood-opacity%3D%220.15%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22224%22%20height%3D%22164%22%20rx%3D%2222%22%20fill%3D%22url%28%23tr-blob%29%22%20stroke%3D%22%23dde6fa%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cg%20filter%3D%22url%28%23tr-sh%29%22%3E%20%3Crect%20x%3D%2234%22%20y%3D%2240%22%20width%3D%2278%22%20height%3D%22100%22%20rx%3D%229%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Crect%20x%3D%2246%22%20y%3D%2254%22%20width%3D%2254%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3Crect%20x%3D%2246%22%20y%3D%2266%22%20width%3D%2254%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3Crect%20x%3D%2246%22%20y%3D%2278%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23cdd9f7%22%2F%3E%20%3Cg%20transform%3D%22translate%2876%20114%29%22%3E%20%3Cg%3E%20%3Ccircle%20r%3D%2218%22%20fill%3D%22%23e0445a%22%2F%3E%20%3Ccircle%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M0%20-6%20L1.47%20-2.02%20L5.7%20-1.85%20L2.38%200.77%20L3.5%204.85%20L0%202.5%20L-3.5%204.85%20L-2.38%200.77%20L-5.7%20-1.85%20L-1.47%20-2.02%20Z%22%20fill%3D%22%23ffffff%22%2F%3E%20%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22scale%22%20values%3D%221.6%3B1%3B1%3B1%3B1.6%22%20keyTimes%3D%220%3B0.18%3B0.6%3B0.85%3B1%22%20dur%3D%223s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B1%3B1%3B1%3B0%22%20keyTimes%3D%220%3B0.18%3B0.6%3B0.85%3B1%22%20dur%3D%223s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3Cg%20filter%3D%22url%28%23tr-sh%29%22%3E%20%3Crect%20x%3D%22150%22%20y%3D%2240%22%20width%3D%2278%22%20height%3D%22100%22%20rx%3D%229%22%20fill%3D%22%23f4f7ff%22%2F%3E%20%3C%2Fg%3E%20%3Crect%20x%3D%22162%22%20y%3D%2262%22%20width%3D%2254%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c3c9f7%22%2F%3E%20%3Crect%20x%3D%22162%22%20y%3D%2274%22%20width%3D%2254%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c3c9f7%22%2F%3E%20%3Crect%20x%3D%22162%22%20y%3D%2286%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c3c9f7%22%2F%3E%20%3Crect%20x%3D%22162%22%20y%3D%2298%22%20width%3D%2248%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c3c9f7%22%2F%3E%20%3Cg%20transform%3D%22translate%28212%2050%29%22%3E%20%3Cpath%20d%3D%22M0%20-8%20L1.82%20-2.51%20L7.6%20-2.47%20L2.95%200.96%20L4.7%206.47%20L0%203.1%20L-4.7%206.47%20L-2.95%200.96%20L-7.6%20-2.47%20L-1.82%20-2.51%20Z%22%20fill%3D%22%23f5a524%22%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220.5%3B1%3B0.5%22%20dur%3D%222.2s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fpath%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M116%2090%20H146%22%20stroke%3D%22%237a5cff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M140%2084%20L148%2090%20L140%2096%22%20fill%3D%22none%22%20stroke%3D%22%237a5cff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Ccircle%20r%3D%224%22%20fill%3D%22%233b6cff%22%3E%20%3CanimateMotion%20path%3D%22M116%2090%20H146%22%20dur%3D%221.8s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B1%3B0%22%20dur%3D%221.8s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fcircle%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+  <p class="kicker">result</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">后续项目给了一个<br><span class="accent">明确反馈</span></h2>
+  <div class="list-card mt-l">
+    <h4>合同里的要求</h4>
+    <ul>
+      <li>客户新产线合同中明确要求：<strong>软件 UI 及基本功能参照石湾小酒线五码合一软件</strong>。</li>
+      <li>这不是口头表扬，而是后续项目直接写进要求里的参照。</li>
+      <li>对团队而言，石湾也成为后续产线方案继续优化的基础。</li>
+    </ul>
+  </div>
+  <div class="quote-block mt-l">
+    <p>一次交付如果能被后续项目参照，说明它留下了可验证、可延续的结果。</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="方法">
+<img class="slide-illu" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%20width%3D%22240%22%20height%3D%22180%22%20role%3D%22img%22%20aria-label%3D%22three%20step%20method%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22mt-blob%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eef3ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e1e9ff%22%2F%3E%3C%2FlinearGradient%3E%20%3CradialGradient%20id%3D%22mt-bulb%22%20cx%3D%220.5%22%20cy%3D%220.4%22%20r%3D%220.7%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff1bf%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f5c43a%22%2F%3E%3C%2FradialGradient%3E%20%3Cfilter%20id%3D%22mt-sh%22%20x%3D%22-40%25%22%20y%3D%22-40%25%22%20width%3D%22180%25%22%20height%3D%22180%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%224%22%20stdDeviation%3D%224%22%20flood-color%3D%22%2326336a%22%20flood-opacity%3D%220.14%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22224%22%20height%3D%22164%22%20rx%3D%2222%22%20fill%3D%22url%28%23mt-blob%29%22%20stroke%3D%22%23dde6fa%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cg%20stroke%3D%22%23f5c43a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%20%3Cline%20x1%3D%22120%22%20y1%3D%2230%22%20x2%3D%22120%22%20y2%3D%2222%22%2F%3E%20%3Cline%20x1%3D%2299%22%20y1%3D%2239%22%20x2%3D%2293.4%22%20y2%3D%2233.4%22%2F%3E%20%3Cline%20x1%3D%22141%22%20y1%3D%2239%22%20x2%3D%22146.6%22%20y2%3D%2233.4%22%2F%3E%20%3Cline%20x1%3D%2291%22%20y1%3D%2252%22%20x2%3D%2283.1%22%20y2%3D%2250%22%2F%3E%20%3Cline%20x1%3D%22149%22%20y1%3D%2252%22%20x2%3D%22156.9%22%20y2%3D%2250%22%2F%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220.35%3B1%3B0.35%22%20dur%3D%222.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2262%22%20r%3D%2226%22%20fill%3D%22url%28%23mt-bulb%29%22%2F%3E%20%3Cpath%20d%3D%22M110%2066%20L115%2056%20L120%2066%20L125%2056%20L130%2066%22%20fill%3D%22none%22%20stroke%3D%22%23e8941a%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Crect%20x%3D%22111%22%20y%3D%2286%22%20width%3D%2218%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%23c9a227%22%2F%3E%20%3Crect%20x%3D%22114%22%20y%3D%2295%22%20width%3D%2212%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%23b9901f%22%2F%3E%20%3Cline%20x1%3D%22120%22%20y1%3D%22104%22%20x2%3D%22120%22%20y2%3D%22112%22%20stroke%3D%22%239fb4ff%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%222%204%22%2F%3E%20%3Cline%20x1%3D%2266%22%20y1%3D%22132%22%20x2%3D%22174%22%20y2%3D%22132%22%20stroke%3D%22%23cdd9f7%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cg%20filter%3D%22url%28%23mt-sh%29%22%3E%20%3Ccircle%20cx%3D%2266%22%20cy%3D%22132%22%20r%3D%2218%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22132%22%20r%3D%2218%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22132%22%20r%3D%2218%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3E%20%3Ctext%20x%3D%2266%22%20y%3D%22139%22%20fill%3D%22%233b6cff%22%3E1%3C%2Ftext%3E%20%3Ctext%20x%3D%22120%22%20y%3D%22139%22%20fill%3D%22%235a6bff%22%3E2%3C%2Ftext%3E%20%3Ctext%20x%3D%22174%22%20y%3D%22139%22%20fill%3D%22%237a5cff%22%3E3%3C%2Ftext%3E%20%3C%2Fg%3E%20%3Ccircle%20r%3D%225%22%20fill%3D%22%233b6cff%22%3E%20%3CanimateMotion%20path%3D%22M66%20132%20H174%22%20dur%3D%222.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B1%3B1%3B0%22%20keyTimes%3D%220%3B0.1%3B0.85%3B1%22%20dur%3D%222.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%20%3C%2Fcircle%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+  <p class="kicker">principle</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">米多机会识别三步法：<br><span class="accent">定义问题 · 厘清边界 · 适配资源</span></h2>
+  <div class="grid g3narrow mt-l">
+    <div class="card card-accent">
+      <h4>定义问题</h4>
+      <p class="dim">先判断真正要解决的是代码问题、联调问题，还是现场结果问题。</p>
+    </div>
+    <div class="card card-accent">
+      <h4>厘清边界</h4>
+      <p class="dim">哪些必须负责到底，哪些需要阶段推进，先讲清楚再执行。</p>
+    </div>
+    <div class="card card-accent">
+      <h4>适配资源</h4>
+      <p class="dim">人力、现场窗口、远程支持和 AI 辅助，都要服务于关键目标。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="共勉">
+<p class="kicker">closing</p>
+  <h2 class="h2 anim-fade-up" data-anim="fade-up">与各位共勉</h2>
+  <div class="list-card mt-l">
+    <h4>三条提醒</h4>
+    <ul>
+      <li><strong>做好了才算做了</strong>：以结果验收交付，而不是以动作解释过程。</li>
+      <li><strong>问题到我为止</strong>：在职责范围内，多向前接住一层结果。</li>
+      <li><strong>发现错误就马上改</strong>：越靠近现场，拖延的代价越高。</li>
+    </ul>
+  </div>
+  <p class="lede mt-l">这就是我现在对<strong>做好了才算做了</strong>的理解。感谢大家。</p>
+  <div class="deck-footer deck-footer-num-only">
+    <span class="slide-number" data-current="9" data-total="9"></span>
+  </div>
+</section>
+
+</div>
+<script>
+/* share deck — navigation only, no presenter / theme / notes */
+(function () {
+  'use strict';
+  function ready(fn){ if(document.readyState!='loading')fn(); else document.addEventListener('DOMContentLoaded',fn); }
+  ready(function () {
+    const deck = document.querySelector('.deck');
+    if (!deck) return;
+    const slides = Array.from(deck.querySelectorAll('.slide'));
+    if (!slides.length) return;
+    let idx = 0;
+    const total = slides.length;
+    const ease = 'cubic-bezier(.4,0,.2,1)';
+
+    let bar = document.querySelector('.progress-bar > span');
+    if (!bar) {
+      const pb = document.createElement('div');
+      pb.className = 'progress-bar';
+      pb.innerHTML = '<span></span>';
+      document.body.appendChild(pb);
+      bar = pb.firstElementChild;
+    }
+
+    let deckNav = document.querySelector('.deck-nav');
+    let btnPrev = null, btnNext = null;
+    if (!deckNav) {
+      deckNav = document.createElement('div');
+      deckNav.className = 'deck-nav';
+      deckNav.setAttribute('role', 'toolbar');
+      deckNav.setAttribute('aria-label', '幻灯片翻页');
+      btnPrev = document.createElement('button');
+      btnPrev.type = 'button';
+      btnPrev.className = 'deck-nav-btn deck-nav-prev';
+      btnPrev.setAttribute('aria-label', '上一页');
+      btnPrev.title = '上一页 (←)';
+      btnPrev.innerHTML = '&#8249;';
+      btnNext = document.createElement('button');
+      btnNext.type = 'button';
+      btnNext.className = 'deck-nav-btn deck-nav-next';
+      btnNext.setAttribute('aria-label', '下一页');
+      btnNext.title = '下一页 (→)';
+      btnNext.innerHTML = '&#8250;';
+      deckNav.appendChild(btnPrev);
+      deckNav.appendChild(btnNext);
+      document.body.appendChild(deckNav);
+      btnPrev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(idx - 1); });
+      btnNext.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(idx + 1); });
+    } else {
+      btnPrev = deckNav.querySelector('.deck-nav-prev');
+      btnNext = deckNav.querySelector('.deck-nav-next');
+    }
+
+    function updateNav() {
+      if (!btnPrev || !btnNext) return;
+      btnPrev.disabled = idx <= 0;
+      btnNext.disabled = idx >= total - 1;
+    }
+
+    function go(n) {
+      if (n < 0 || n >= total || n === idx) return;
+      slides[idx].classList.remove('is-active');
+      slides[idx].classList.add('is-prev');
+      idx = n;
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-active', i === idx);
+        s.classList.toggle('is-prev', i < idx);
+      });
+      document.querySelectorAll('.slide-number').forEach(el => {
+        el.setAttribute('data-current', String(idx + 1));
+        el.setAttribute('data-total', String(total));
+      });
+      if (bar) bar.style.width = ((idx + 1) / total * 100) + '%';
+      location.hash = '#/' + (idx + 1);
+      updateNav();
+    }
+
+    function fullscreen() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement) el.requestFullscreen && el.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      switch (e.key) {
+        case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': go(idx + 1); e.preventDefault(); break;
+        case 'ArrowLeft': case 'PageUp': case 'Backspace': go(idx - 1); e.preventDefault(); break;
+        case 'Home': go(0); break;
+        case 'End': go(total - 1); break;
+        case 'f': case 'F': fullscreen(); break;
+      }
+    });
+
+    const m = /^#\/(\d+)/.exec(location.hash || '');
+    if (m) idx = Math.max(0, Math.min(total - 1, parseInt(m[1], 10) - 1));
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === idx);
+      s.classList.toggle('is-prev', i < idx);
+    });
+    document.querySelectorAll('.slide-number').forEach(el => {
+      el.setAttribute('data-current', String(idx + 1));
+      el.setAttribute('data-total', String(total));
+    });
+    if (bar) bar.style.width = ((idx + 1) / total * 100) + '%';
+    updateNav();
+  });
+})();
+
+</script>
+</body>
+</html>

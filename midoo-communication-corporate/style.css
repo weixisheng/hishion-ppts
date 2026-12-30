@@ -1,0 +1,381 @@
+/* 米多人沟通 · 企业模板增强层（仅组件样式，不改模板定位） */
+
+:root {
+  --good: #0d9b6a;
+  --good-soft: #e6f7f0;
+  --bad: #d94052;
+  --bad-soft: #ffe8ec;
+  --ink-2: #3d4f72;
+  --surface: #ffffff;
+  --surface-2: #eef3fc;
+  --border: rgba(0, 54, 176, 0.12);
+  --mono: "JetBrains Mono", "IBM Plex Mono", "Consolas", monospace;
+}
+
+.stage.deck-rich {
+  font-size: 2.58cqh;
+}
+
+/* 正文区：垂直居中 + 加大区块间距，避免「空但散」 */
+.deck-rich .m-content .body-wrap {
+  flex: 1;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4cqh;
+  justify-content: center;
+  align-self: stretch;
+  min-height: 0;
+  padding: 1.2cqh 0;
+}
+
+.deck-rich .m-content .sec-label {
+  font-size: 2.85cqh;
+  line-height: 1.35;
+}
+
+/* —— 封面 —— */
+.deck-rich .m-cover h1 {
+  font-size: 7.5cqh;
+}
+
+.deck-rich .m-cover .by {
+  font-size: 2.35cqh;
+}
+
+/* —— 目录 —— */
+.deck-rich .m-toc .item b {
+  font-size: 2.85cqh;
+  line-height: 1.45;
+}
+
+/* —— 案例标签 —— */
+.deck-rich .case-source {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.75cqh 1.7cqw;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 2.15cqh;
+  font-weight: 600;
+}
+
+/* —— 三步卡片 —— */
+.deck-rich .grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+}
+
+.deck-rich .step-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.8cqh 2.2cqw;
+  background: var(--surface);
+  border-top: 4px solid var(--brand);
+  box-shadow: 0 6px 18px rgba(0, 54, 176, 0.08);
+}
+
+.deck-rich .step-card .step-num {
+  font-family: var(--mono);
+  font-size: 1.5cqh;
+  font-weight: 700;
+  color: var(--brand-3);
+  letter-spacing: 0.08em;
+  margin-bottom: 1cqh;
+}
+
+.deck-rich .step-card h4 {
+  margin: 0 0 1.25cqh;
+  font-size: 2.95cqh;
+  line-height: 1.38;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.deck-rich .step-card p {
+  margin: 0;
+  font-size: 2.65cqh;
+  line-height: 1.62;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* —— 对比列 —— */
+.deck-rich .compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+}
+
+.deck-rich .compare.single {
+  grid-template-columns: 1fr;
+}
+
+.deck-rich .compare .col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.8cqh 2.4cqw;
+  background: var(--surface);
+}
+
+.deck-rich .compare .col.bad {
+  border-top: 4px solid var(--bad);
+  background: linear-gradient(180deg, #fff 0%, var(--bad-soft) 100%);
+}
+
+.deck-rich .compare .col.good {
+  border-top: 4px solid var(--good);
+  background: linear-gradient(180deg, #fff 0%, var(--good-soft) 100%);
+}
+
+.deck-rich .compare h5 {
+  margin: 0 0 1.5cqh;
+  font-size: 2.45cqh;
+  font-family: var(--mono);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.deck-rich .compare .bad h5 {
+  color: var(--bad);
+}
+
+.deck-rich .compare .good h5 {
+  color: var(--good);
+}
+
+.deck-rich .compare ul {
+  margin: 0;
+  padding-left: 1.6cqw;
+}
+
+.deck-rich .compare li {
+  font-size: 2.65cqh;
+  color: var(--ink-2);
+  line-height: 1.68;
+  margin-bottom: 1.15cqh;
+  font-weight: 600;
+}
+
+.deck-rich .compare li:last-child {
+  margin-bottom: 0;
+}
+
+.deck-rich .compare .example-script {
+  font-size: 2.45cqh;
+  line-height: 1.62;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  font-weight: 600;
+}
+
+/* —— 引用块 —— */
+.deck-rich .quote-block {
+  border-left: 4px solid var(--brand);
+  padding: 2.4cqh 2.5cqw;
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
+}
+
+.deck-rich .quote-block p {
+  margin: 0;
+  font-size: 2.85cqh;
+  line-height: 1.65;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.deck-rich .quote-block strong {
+  color: var(--brand);
+}
+
+/* —— 列表卡片 —— */
+.deck-rich .list-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.8cqh 2.6cqw;
+  background: var(--surface);
+}
+
+.deck-rich .list-card h4 {
+  margin: 0 0 1.4cqh;
+  font-size: 2.7cqh;
+  font-weight: 800;
+}
+
+.deck-rich .list-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deck-rich .list-card li {
+  font-size: 2.7cqh;
+  color: var(--ink-2);
+  line-height: 1.68;
+  padding: 0.85cqh 0 0.85cqh 1.8cqw;
+  margin-bottom: 1cqh;
+  position: relative;
+  font-weight: 600;
+}
+
+.deck-rich .list-card li:last-child {
+  margin-bottom: 0;
+}
+
+.deck-rich .list-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.05cqh;
+  width: 1.05cqh;
+  height: 1.05cqh;
+  background: var(--brand-3);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.deck-rich .list-card li strong {
+  color: var(--brand);
+}
+
+/* —— Prompt —— */
+.deck-rich .prompt-box {
+  border-radius: 10px;
+  padding: 2.4cqh 2.4cqw;
+  font-size: 2.4cqh;
+  line-height: 1.68;
+  font-weight: 600;
+}
+
+.deck-rich .prompt-box.bad {
+  background: var(--bad-soft);
+  border: 1px solid rgba(217, 64, 82, 0.25);
+}
+
+.deck-rich .prompt-box.good {
+  background: var(--good-soft);
+  border: 1px solid rgba(13, 155, 106, 0.25);
+}
+
+.deck-rich .prompt-label {
+  font-family: var(--mono);
+  font-size: 1.5cqh;
+  font-weight: 700;
+  margin-bottom: 0.65cqh;
+  display: block;
+}
+
+.deck-rich .prompt-box.bad .prompt-label {
+  color: var(--bad);
+}
+
+.deck-rich .prompt-box.good .prompt-label {
+  color: var(--good);
+}
+
+/* —— 案例 —— */
+.deck-rich .case-scenario {
+  font-size: 2.55cqh;
+  line-height: 1.68;
+  padding: 2.2cqh 2.3cqw;
+  background: var(--surface-2);
+  border-radius: 8px;
+  border-left: 3px solid var(--brand);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.deck-rich .example-good-panel {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--good);
+  border-radius: 12px;
+  padding: 2.6cqh 2.5cqw;
+  background: var(--surface);
+}
+
+.deck-rich .example-good-panel h5 {
+  margin: 0 0 1.25cqh;
+  font-size: 2.35cqh;
+  font-family: var(--mono);
+  color: var(--good);
+}
+
+.deck-rich .example-script {
+  font-size: 2.4cqh;
+  line-height: 1.68;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+}
+
+.deck-rich .example-script .tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 1.45cqh;
+  font-weight: 700;
+  padding: 0.15cqh 0.55cqw;
+  border-radius: 4px;
+  margin-right: 0.3cqw;
+}
+
+.deck-rich .example-script .tag-c {
+  background: rgba(0, 54, 176, 0.12);
+  color: var(--brand);
+}
+
+.deck-rich .example-script .tag-p {
+  background: rgba(61, 79, 114, 0.1);
+  color: var(--ink-2);
+}
+
+.deck-rich .example-script .tag-s {
+  background: rgba(13, 155, 106, 0.12);
+  color: var(--good);
+}
+
+.deck-rich .badge-row {
+  margin-top: 0.4cqh;
+}
+
+.deck-rich .badge-row .pill {
+  display: inline-block;
+  padding: 1.25cqh 2.2cqw;
+  border-radius: 999px;
+  font-size: 2.35cqh;
+  font-weight: 700;
+  color: var(--brand);
+  background: rgba(0, 54, 176, 0.08);
+  border: 1px solid rgba(0, 54, 176, 0.2);
+}
+
+/* —— 高密度页：居中布局下略收紧，仍保持呼吸感 —— */
+.deck-rich .m-content.dense .body-wrap {
+  gap: 2.65cqh;
+  padding: 0.8cqh 0;
+}
+
+.deck-rich .m-content.dense .compare li,
+.deck-rich .m-content.dense .list-card li,
+.deck-rich .m-content.dense .step-card p,
+.deck-rich .m-content.dense .prompt-box,
+.deck-rich .m-content.dense .example-script {
+  font-size: 2.45cqh;
+  line-height: 1.58;
+}
+
+.deck-rich .m-content.dense .step-card h4 {
+  font-size: 2.75cqh;
+}
+
+.deck-rich .m-content.dense .quote-block p {
+  font-size: 2.6cqh;
+}
+
+.deck-rich .m-content.dense .compare .col,
+.deck-rich .m-content.dense .list-card,
+.deck-rich .m-content.dense .step-card {
+  padding: 2.4cqh 2.1cqw;
+}
